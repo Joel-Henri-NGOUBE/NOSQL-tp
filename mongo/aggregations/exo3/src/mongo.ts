@@ -13,6 +13,14 @@ const result = await commands.aggregate([
         }
     },
     { $unwind: "$lines" },
+    {
+        $group: {
+            "_id": "$lines.productId",
+            "totalQuantity": {
+                $sum: "$lines.quantity"
+            }
+        }
+    }
 ]).toArray();
 
 console.log(result);
