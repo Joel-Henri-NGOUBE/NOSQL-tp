@@ -15,6 +15,16 @@ const result = await commands.aggregate([
             }
         }
     },
+    {
+        $project: {
+            "_id": 0,
+            "commandId": "$_id",
+            "custumerId": "$customer.id",
+            "linesCount": {
+                $size: "$lines"
+            }
+        }
+    }
 ]).toArray();
 
 console.log(result);
