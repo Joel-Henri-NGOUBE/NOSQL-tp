@@ -20,6 +20,14 @@ const result = await commands.aggregate([
                 $sum: "$lines.quantity"
             }
         }
+    },
+    {
+        $sort: {
+            "totalQuantity": -1
+        }
+    },
+    {
+        $limit: 5
     }
 ]).toArray();
 
