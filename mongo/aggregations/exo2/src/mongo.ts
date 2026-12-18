@@ -12,6 +12,20 @@ const result = await commands.aggregate([
             "status": "paid"
         }
     },
+    { $unwind: "$lines" },
+    {
+        $group: {
+            "_id": "$lines.categoryId",
+            "revenue": {
+                $sum: {
+                    $multiply: [
+                        "$lines.unitPrice",
+                        "$lines.quantity"
+                    ]
+                }
+            }
+        }
+    }
 ]).toArray();
 
 console.log(result);
