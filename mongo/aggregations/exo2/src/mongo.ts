@@ -7,7 +7,11 @@ await client.connect();
 const commands = client.db("marketplace").collection("commands")
 
 const result = await commands.aggregate([
-
+    {
+        $match: {
+            "status": "paid"
+        }
+    },
 ]).toArray();
 
 console.log(result);
