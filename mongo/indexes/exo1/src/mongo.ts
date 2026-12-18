@@ -18,4 +18,12 @@ const result = await products.find(
 
 console.log(result);
 
+const plan = await products
+    .find({
+        "categories.id": "accessories",
+    })
+    .explain("executionStats");
+
+console.log(plan);
+
 await client.close()
