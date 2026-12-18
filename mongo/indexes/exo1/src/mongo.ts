@@ -6,6 +6,10 @@ await client.connect();
 
 const products = client.db("marketplace").collection("products")
 
+await products.createIndex({
+    "categories.id": 1,
+});
+
 const result = await products.find().toArray();
 
 console.log(result);
