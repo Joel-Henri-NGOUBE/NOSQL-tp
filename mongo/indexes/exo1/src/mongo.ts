@@ -10,7 +10,11 @@ await products.createIndex({
     "categories.id": 1,
 });
 
-const result = await products.find().toArray();
+const result = await products.find(
+    {
+        "categories.id": "accessories",
+    }
+).toArray();
 
 console.log(result);
 
