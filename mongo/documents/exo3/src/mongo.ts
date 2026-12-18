@@ -6,8 +6,17 @@ await client.connect();
 
 const products = client.db("marketplace").collection("products")
 
-const result = await products.find().toArray();
+await products.updateOne(
+    { _id: "product-1" },
+    // { "name": "Laptop Pro 14" },
+    {
+        $set: {
+            "stock.quantity": 8,
+        },
+    },
+);
 
+const result = await products.find().toArray()
 
 console.log(result);
 
